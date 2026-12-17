@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "sample",
+      "category": "Sample",
+      "title": "Sample topic (replace)",
+      "steps": ["Placeholder step 1", "Placeholder step 2"],
+      "warnings": ["Placeholder warning"],
+      "whenToCallAmbulance": "Placeholder",
+      "image": "",
+      "source": "Placeholder"
+    }
+  ]
+}
