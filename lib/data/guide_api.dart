@@ -1,8 +1,10 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 class GuideApi {
-  static const _url =
-      'https://raw.githubusercontent.com/mkf0104-cloud/First_aid/main/assets/data/guide.json';
+  // Paste your own address here
+  static const _url = 'https://6b24498923a1e6774102325b.mockapi.io/guide';
 
   final _dio = Dio(BaseOptions(
     connectTimeout: const Duration(seconds: 8),
@@ -10,10 +12,7 @@ class GuideApi {
   ));
 
   Future<String> fetchGuide() async {
-    final response = await _dio.get<String>(
-      _url,
-      options: Options(responseType: ResponseType.plain),
-    );
-    return response.data!;
+    final response = await _dio.get<List<dynamic>>(_url);
+    return jsonEncode(response.data!.first);
   }
 }
