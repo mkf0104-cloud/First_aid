@@ -15,8 +15,7 @@ Future<void> main() async {
 
   final repository = GuideRepository();
   await repository.seed();
-  unawaited(repository.sync()); // don't block startup
-
+  unawaited(repository.sync());
   runApp(
     RepositoryProvider.value(
       value: repository,
