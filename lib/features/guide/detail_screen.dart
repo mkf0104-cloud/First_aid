@@ -1,6 +1,8 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/guide_topic.dart';
+import '../bookmarks/bookmarks_cubit.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key, required this.topic});
@@ -13,7 +15,22 @@ class DetailScreen extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(topic.title)),
+      appBar: AppBar(
+        title: Text(topic.title),
+        actions: [
+          BlocBuilder<BookmarksCubit, Set<String>>(
+            builder: (context, saved) {
+              final isSaved = saved.contains(topic.id);
+              return IconButton(
+                tooltip: isSaved ? 'Remove from saved' : 'Save',
+                icon: Icon(isSaved ? Icons.bookmark : Icons.bookmark_border),
+                onPressed: () =>
+                    context.read<BookmarksCubit>().toggle(topic.id),
+              );
+            },
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
