@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'features/bookmarks/bookmarks_cubit.dart';
 import 'core/routes.dart';
 import 'core/theme.dart';
 import 'data/guide_repository.dart';
@@ -19,7 +19,10 @@ Future<void> main() async {
   runApp(
     RepositoryProvider.value(
       value: repository,
-      child: const FirstAidApp(),
+      child: BlocProvider(
+        create: (_) => BookmarksCubit(),
+        child: const FirstAidApp(),
+      ),
     ),
   );
 }

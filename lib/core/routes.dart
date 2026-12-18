@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/guide_topic.dart';
 import '../features/placeholders.dart';
+import 'magic_background.dart';
 import 'shell.dart';
 
 class Routes {
@@ -12,9 +13,12 @@ class Routes {
 Route<dynamic> onGenerateRoute(RouteSettings settings) {
   return MaterialPageRoute(
     settings: settings,
-    builder: (_) => switch (settings.name) {
-      Routes.detail => DetailScreen(topic: settings.arguments as GuideTopic),
-      _ => const Shell(),
-    },
+    // Every page gets its own opaque night-sky background.
+    builder: (_) => MagicBackground(
+      child: switch (settings.name) {
+        Routes.detail => DetailScreen(topic: settings.arguments as GuideTopic),
+        _ => const Shell(),
+      },
+    ),
   );
 }
