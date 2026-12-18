@@ -1,15 +1,30 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:async';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
-
+import 'package:material_ui/material_ui.dart';
+import 'features/bookmarks/bookmarks_cubit.dart';
 import 'core/routes.dart';
 import 'core/theme.dart';
+import 'data/guide_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await Hive.openBox('guide');
   await Hive.openBox('bookmarks');
-  runApp(const FirstAidApp());
+
+  final repository = GuideRepository();
+  await repository.seed();
+  unawaited(repository.sync());
+  runApp(
+    RepositoryProvider.value(
+      value: repository,
+      child: BlocProvider(
+        create: (_) => BookmarksCubit(),
+        child: const FirstAidApp(),
+      ),
+    ),
+  );
 }
 
 class FirstAidApp extends StatelessWidget {
@@ -17,7 +32,6 @@ class FirstAidApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Add app-wide providers (MultiBlocProvider) here at merge time.
     return MaterialApp(
       title: 'First Aid',
       debugShowCheckedModeBanner: false,
