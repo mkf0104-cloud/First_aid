@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/topic_icons.dart';
 import '../../data/guide_topic.dart';
 import '../bookmarks/bookmarks_cubit.dart';
 
@@ -34,6 +35,21 @@ class DetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Container(
+            height: 120,
+            decoration: BoxDecoration(
+              color: colors.primaryContainer,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Center(
+              child: Icon(
+                iconForTopic(topic.id),
+                size: 64,
+                color: colors.onPrimaryContainer,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
